@@ -1,0 +1,89 @@
+# ═══════════════════════════════════════════════════════════════
+# AVL Camera + BEV Parameters
+# ═══════════════════════════════════════════════════════════════
+#
+#  Edit camera parameters here. All values can also be
+#  overridden as launch arguments without rebuilding.
+#
+
+bev_node:
+  ros__parameters:
+
+    # ── BEV Output ────────────────────────────────────────
+    bev:
+      width_m: 20.0            # total lateral span (meters)
+      height_m: 20.0           # total longitudinal span (meters)
+      resolution: 20.0         # pixels per meter → 400×400 output
+      center_x_m: 5.0          # how far ahead of base_link is BEV center
+      center_y_m: 0.0          # lateral offset (0 = centered)
+
+    base_frame: "base_link"
+    publish_rate: 10.0
+    blend_mode: "overlay"      # "overlay" or "average"
+
+    # ══════════════════════════════════════════════════════
+    # CAMERA DEFINITIONS
+    # ══════════════════════════════════════════════════════
+
+    camera_names: ["left", "right", "rear", "front"]
+
+    # ── ZED X Left ────────────────────────────────────────
+    cameras:
+      left:
+        enabled: true
+        type: "zedx"
+        serial: "43779087"
+        model: "zedx"
+        mount_x: 0.5
+        mount_y: -0.3
+        mount_z: 0.6
+        mount_yaw: -0.785       # ~-45° (facing left-forward)
+        depth_topic: "/zed_left/zed_node/depth/depth_registered"
+        rgb_topic: "/zed_left/zed_node/rgb/image_rect_color"
+        info_topic: "/zed_left/zed_node/rgb/camera_info"
+        frame_id: "zed_left_camera_frame"
+
+      # ── ZED X Right ──────────────────────────────────────
+      right:
+        enabled: true
+        type: "zedx"
+        serial: "47753728"
+        model: "zedx"
+        mount_x: 0.5
+        mount_y: 0.3
+        mount_z: 0.6
+        mount_yaw: 0.785        # ~+45° (facing right-forward)
+        depth_topic: "/zed_right/zed_node/depth/depth_registered"
+        rgb_topic: "/zed_right/zed_node/rgb/image_rect_color"
+        info_topic: "/zed_right/zed_node/rgb/camera_info"
+        frame_id: "zed_right_camera_frame"
+
+      # ── ZED X Rear ───────────────────────────────────────
+      rear:
+        enabled: false           # ← Enable once mounted & serial known
+        type: "zedx"
+        serial: "CHANGE_ME"      # ← Run ZED_Explorer -a to find this
+        model: "zedx"
+        mount_x: -1.0
+        mount_y: 0.0
+        mount_z: 0.6
+        mount_yaw: 3.14159      # π = facing backward
+        depth_topic: "/zed_rear/zed_node/depth/depth_registered"
+        rgb_topic: "/zed_rear/zed_node/rgb/image_rect_color"
+        info_topic: "/zed_rear/zed_node/rgb/camera_info"
+        frame_id: "zed_rear_camera_frame"
+
+      # ── Intel RealSense D455 Front ──────────────────────
+      front:
+        enabled: false           # ← Enable after librealsense source build
+        type: "realsense"
+        serial: ""
+        mount_x: 0.5
+        mount_y: 0.0
+        mount_z: 0.6
+        mount_yaw: 0.0          # Facing straight ahead
+        mount_pitch: 0.15       # ~8.6° downward tilt
+        depth_topic: "/front/depth/image_rect_raw"
+        rgb_topic: "/front/color/image_raw"
+        info_topic: "/front/color/camera_info"
+        frame_id: "camera_link"
